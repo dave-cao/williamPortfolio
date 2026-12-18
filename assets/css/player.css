@@ -1,0 +1,55 @@
+.player { background: var(--player, var(--ink)); color: var(--paper); }
+.player :focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 6px var(--ink); }
+.stage { position: relative; margin-inline: auto; aspect-ratio: 1280 / 716; width: min(100%, (100svh - 25rem) * 1.788); min-width: min(100%, 32rem); background: #000; touch-action: pan-y pinch-zoom; cursor: pointer; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.stage img { width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; pointer-events: none; }
+.stage-start { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--paper); padding: .9rem 1.5rem; font-weight: 600; pointer-events: none; }
+.player.started .stage-start { display: none; }
+.caption { font-family: var(--mono); font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.35; min-height: 2.7em; padding: .7rem var(--pad) 0; margin-inline: auto; max-width: 60rem; text-align: center; white-space: pre-line; }
+.player.silent .caption { display: none; }
+.player.silent:not(.full) .stage { width: min(100%, (100svh - 20rem) * 1.788); }
+.controls { display: grid; grid-template-columns: auto auto auto minmax(6rem, 1fr) auto auto auto auto; align-items: center; gap: .25rem .5rem; padding: .6rem max(var(--pad), env(safe-area-inset-left)) .9rem; }
+.controls button { min-width: 48px; min-height: 48px; padding: 0 .85rem; background: transparent; border: 2px solid transparent; color: var(--paper); display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.controls button:hover { border-color: #777; }
+.controls button[aria-pressed="true"] { border-color: var(--red); }
+.controls svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+.controls .play { background: var(--paper); color: var(--ink); min-width: 64px; }
+.controls .count { font-family: var(--mono); white-space: nowrap; min-width: 8.5ch; text-align: right; }
+.controls input { width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.controls input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--red) var(--at, 0%), #777 var(--at, 0%)); }
+.controls input::-moz-range-track { height: 4px; background: #777; }
+.controls input::-moz-range-progress { height: 4px; background: var(--red); }
+.controls input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; margin-top: -12px; background: var(--paper); border: 0; border-radius: 0; }
+.controls input::-moz-range-thumb { width: 14px; height: 28px; background: var(--paper); border: 0; border-radius: 0; }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 30%), 1fr)); gap: 6px; padding: 1rem var(--pad) 2rem; max-height: 75svh; overflow-y: auto; overscroll-behavior: contain; }
+.sheet[hidden] { display: none; }
+.sheet button { padding: 0; border: 0; background: #2a2a2a; aspect-ratio: 1280 / 716; position: relative; min-height: 44px; }
+.sheet img { width: 100%; height: 100%; object-fit: cover; }
+.sheet button[aria-current]::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--red); }
+.player.full { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: center; }
+.player.full .stage { width: min(100%, (100dvh - 9rem) * 1.788); }
+.player.full .sheet, .player.full .all { display: none; }
+
+@media (max-width: 700px) {
+  .stage, .player.full .stage, .player.silent:not(.full) .stage { width: 100%; }
+  .controls { grid-template-columns: 1fr auto 1fr; padding-inline: 1rem; }
+  .controls .scrub { grid-column: 1 / -1; grid-row: 1; }
+  .controls .prev { grid-area: 2 / 1; justify-self: end; }
+  .controls .play { grid-area: 2 / 2; min-width: 96px; min-height: 56px; }
+  .controls .fwd { grid-area: 2 / 3; justify-self: start; }
+  .controls .count { grid-area: 3 / 2; text-align: center; min-width: 0; }
+  .controls .speed { grid-area: 3 / 1; justify-self: start; }
+  .controls .expand { grid-area: 3 / 3; justify-self: end; }
+  .controls .all { grid-column: 1 / -1; grid-row: 4; border-color: #777; }
+}
+/* A phone held sideways: the frame fills the screen, controls sit over its lower edge */
+@media (orientation: landscape) and (max-height: 500px) {
+  .player:not(.full) .stage, .player.silent:not(.full) .stage { width: min(100%, (100svh - 4rem) * 1.788); }
+  .player.full .stage { width: min(100%, 100dvh * 1.788); height: 100dvh; aspect-ratio: auto; }
+  .player.full .controls { position: absolute; inset: auto 0 0; background: rgb(20 20 20 / .82); padding-block: .2rem; }
+  .player.full .caption { position: absolute; inset: auto 0 3.9rem; min-height: 0; background: rgb(20 20 20 / .82); padding-block: .3rem; }
+  .player.full .caption:empty, .player.full .all { display: none; }
+  .controls { grid-template-columns: auto auto auto minmax(4rem, 1fr) auto auto auto auto; gap: .15rem; }
+  .controls > * { grid-area: auto !important; }
+  .controls button { padding: 0 .5rem; }
+  .controls .play { min-width: 56px; min-height: 48px; }
+}

@@ -1,0 +1,5 @@
+# GitHub Pages: keep these out of the published website.
+exclude:
+  - legacy
+  - tools
+  - README.md
