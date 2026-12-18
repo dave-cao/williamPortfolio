@@ -12,9 +12,10 @@
   <meta property="og:url" content="https://www.williamheng.ca/storyboards/silver-strings/">
   <meta property="og:image" content="https://www.williamheng.ca/assets/img/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#b8b8b8">
+  <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/player.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -23,8 +24,8 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="site-name" href="/">William Heng</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="William Heng, home"><img src="/assets/img/icon.svg" width="92" height="60" alt=""></a>
     <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
@@ -37,35 +38,44 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <div class="project-head wrap">
-      <h1>Silver Strings</h1>
-      <div><p>This storyboard was inspired by a song my friend made. The story is about a young man named Ian who struggles to make music, and by extension, struggles to love himself. Created in June 2023.</p></div>
+    <div class="intro">
+      <div>
+        <p class="label">June 2023</p>
+        <h1>Silver Strings</h1>
+      </div>
+      <p>This storyboard was inspired by a song my friend made. The story is about a young man named Ian who struggles to make music, and by extension, struggles to love himself. Created in June 2023.</p>
     </div>
-    <section class="player" data-board="silver-strings" data-title="Silver Strings" aria-label="Silver Strings storyboard player" style="--player: #2b2342">
-      <div class="stage" style="view-transition-name: board-silver-strings"><img src="/assets/img/boards/silver-strings/640/012.webp" srcset="/assets/img/boards/silver-strings/640/012.webp 640w, /assets/img/boards/silver-strings/1280/012.webp 1280w" sizes="100vw" width="1280" height="716" alt="Ian, a young man with wings, singing into a microphone"></div>
+    <section class="player" data-board="silver-strings" data-title="Silver Strings" aria-label="Silver Strings storyboard player">
+      <div class="stage" style="view-transition-name: board-silver-strings"><img src="/assets/img/boards/silver-strings/640/012.webp" srcset="/assets/img/boards/silver-strings/640/012.webp 640w, /assets/img/boards/silver-strings/1280/012.webp 1280w" sizes="90vw" width="1280" height="716" alt="Ian, a young man with wings, singing into a microphone"></div>
       <noscript><p class="caption">Turn on JavaScript to play this storyboard.</p></noscript>
     </section>
 
-    <section class="section">
-      <div class="wrap section-head"><h2>A story about self love</h2></div>
+    <section class="section measure">
+      <h2>A story about self love</h2>
       <div class="film">
         <button type="button" class="film-start" data-video="NWX5xs_opmc" data-title="A story about self love: Silver Strings">
-          <img src="/assets/img/art/silver-strings-1200.webp" srcset="/assets/img/art/silver-strings-640.webp 640w, /assets/img/art/silver-strings-1200.webp 1200w, /assets/img/art/silver-strings-2200.webp 2200w" sizes="100vw" width="1200" height="729" alt="" loading="lazy">
+          <img src="/assets/img/art/silver-strings-1200.webp" srcset="/assets/img/art/silver-strings-640.webp 640w, /assets/img/art/silver-strings-1200.webp 1200w, /assets/img/art/silver-strings-2200.webp 2200w" sizes="(min-width: 1100px) 1050px, 90vw" width="1200" height="729" alt="" loading="lazy">
           <span>Play the video</span>
         </button>
       </div>
     </section>
-    <section class="section wrap split">
+    <section class="section measure">
       <h2>Character design</h2>
-      <img src="/assets/img/art/silver-strings-characters-1200.webp" srcset="/assets/img/art/silver-strings-characters-640.webp 640w, /assets/img/art/silver-strings-characters-1200.webp 1200w, /assets/img/art/silver-strings-characters-2200.webp 2200w" sizes="(min-width: 860px) 60vw, 100vw" width="1200" height="1333" alt="Character sheet with handwritten notes: Ian, the main character; Ian&#x27;s younger self, a small winged child; and Ian&#x27;s inner demon, a huge cloaked figure with a snarling mask" loading="lazy" class="art">
+      <img src="/assets/img/art/silver-strings-characters-1200.webp" srcset="/assets/img/art/silver-strings-characters-640.webp 640w, /assets/img/art/silver-strings-characters-1200.webp 1200w, /assets/img/art/silver-strings-characters-2200.webp 2200w" sizes="(min-width: 1100px) 1050px, 90vw" width="1200" height="1333" alt="Character sheet with handwritten notes: Ian, the main character; Ian&#x27;s younger self, a small winged child; and Ian&#x27;s inner demon, a huge cloaked figure with a snarling mask" loading="lazy">
     </section>
-    <div class="section wrap">
-      <a class="next" href="/storyboards/unsettled/"><span>Next storyboard</span><h2>Unsettled</h2></a>
+    <div class="section">
+      <a class="next" href="/storyboards/unsettled/"><span class="label">Next storyboard</span><h2>Unsettled<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg></h2></a>
     </div>
   </main>
-  <footer class="site-footer wrap">
-    <span>William Heng, storyboard artist</span>
-    <a href="mailto:william.a.heng@gmail.com">william.a.heng@gmail.com</a>
+  <footer class="site-footer">
+    <div>
+      <p class="label">Contact William</p>
+      <a class="mail" href="mailto:william.a.heng@gmail.com">william.a.heng@gmail.com<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg></a>
+    </div>
+    <div>
+      <div class="footer-links"><a href="https://www.youtube.com/@williamheng7230">YouTube<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg></a><a href="/about/">About</a></div>
+      <p>© 2026 William Heng</p>
+    </div>
   </footer>
 </body>
 </html>

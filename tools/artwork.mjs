@@ -41,5 +41,3 @@ for (const [name, file] of Object.entries(ART)) {
   }
   console.log(name, sizes.join('  '));
 }
-await sharp(path.join(root, ART['silver-strings'])).resize(1200, 630, { fit: 'cover', position: 'centre' })
-  .jpeg({ quality: 82 }).toFile(path.join(root, 'assets/img/share.jpg'));

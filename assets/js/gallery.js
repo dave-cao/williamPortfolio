@@ -1,17 +1,6 @@
-// Illustration wall: a slight tilt under the pointer, and a full-screen viewer with swipe and pinch.
-const links = [...document.querySelectorAll('.wall a')];
+// Full-screen illustration viewer with swipe and pinch.
+const links = [...document.querySelectorAll('.gallery a')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
-  for (const link of links) {
-    link.addEventListener('pointermove', (e) => {
-      const b = link.getBoundingClientRect();
-      link.style.setProperty('--ry', `${((e.clientX - b.left) / b.width - .5) * 9}deg`);
-      link.style.setProperty('--rx', `${((e.clientY - b.top) / b.height - .5) * -9}deg`);
-    });
-    link.addEventListener('pointerleave', () => { link.style.removeProperty('--rx'); link.style.removeProperty('--ry'); });
-  }
-}
-
 const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const viewer = document.createElement('dialog');
 viewer.className = 'viewer';
@@ -50,12 +39,15 @@ function show(i) {
   label.innerHTML = '';
   label.append(link.dataset.title, Object.assign(document.createElement('span'), { textContent: `${at + 1} / ${links.length}` }));
 }
-links.forEach((link, i) => link.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
+function open(i) {
   viewer.showModal();
   document.documentElement.style.overflow = 'hidden';
   show(i);
+}
+links.forEach((link, i) => link.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  open(i);
 }));
 viewer.addEventListener('close', () => {
   document.documentElement.style.overflow = '';
@@ -114,3 +106,7 @@ const lift = (e) => {
 stage.addEventListener('pointerup', lift);
 stage.addEventListener('pointercancel', lift);
 stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); place(); }, { passive: false });
+
+// The home page links straight to a piece, for example /illustrations/#gloria.
+const linked = links.findIndex((l) => l.id && `#${l.id}` === location.hash);
+if (linked >= 0) open(linked);

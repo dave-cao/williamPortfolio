@@ -12,17 +12,18 @@
   <meta property="og:url" content="https://www.williamheng.ca/about/">
   <meta property="og:image" content="https://www.williamheng.ca/assets/img/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#b8b8b8">
+  <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="site-name" href="/">William Heng</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="William Heng, home"><img src="/assets/img/icon.svg" width="92" height="60" alt=""></a>
     <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
@@ -35,22 +36,26 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <div class="wrap">
-      <div class="page-head"><h1>About</h1></div>
-      <div class="about">
-        <div>
-          <p>William Heng is a Buddhist monk turned storyboard artist.</p>
-          <p>He explored the Buddhist myth and the stories of people from many parts of the world.</p>
-          <p>However, during his childhood, self-expression was very difficult in this conservative and purist way of life and so he left monkhood.</p>
-          <p>He found his love for art again, and now strives to become a great visual storyteller.</p>
-        </div>
-        <a href="/storyboards/unsettled/"><span class="camera"><img src="/assets/img/boards/unsettled/640/026.webp" srcset="/assets/img/boards/unsettled/640/026.webp 640w, /assets/img/boards/unsettled/1280/026.webp 1280w" sizes="(min-width: 860px) 40vw, 100vw" width="1280" height="716" alt="A young monk sitting alone in front of a Buddha statue, from the storyboard Unsettled"></span></a>
+    <section class="split about">
+      <div>
+        <h1>About</h1>
+        <h2>William Heng is a Buddhist monk turned storyboard artist.</h2>
+        <p>He explored the Buddhist myth and the stories of people from many parts of the world.</p>
+        <p>However, during his childhood, self-expression was very difficult in this conservative and purist way of life and so he left monkhood.</p>
+        <p>He found his love for art again, and now strives to become a great visual storyteller.</p>
       </div>
-    </div>
+      <img src="/assets/img/art/silver-strings-characters-1200.webp" srcset="/assets/img/art/silver-strings-characters-640.webp 640w, /assets/img/art/silver-strings-characters-1200.webp 1200w" sizes="(min-width: 701px) 48vw, 90vw" width="1200" height="1333" alt="Character studies for Silver Strings">
+    </section>
   </main>
-  <footer class="site-footer wrap">
-    <span>William Heng, storyboard artist</span>
-    <a href="mailto:william.a.heng@gmail.com">william.a.heng@gmail.com</a>
+  <footer class="site-footer">
+    <div>
+      <p class="label">Contact William</p>
+      <a class="mail" href="mailto:william.a.heng@gmail.com">william.a.heng@gmail.com<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg></a>
+    </div>
+    <div>
+      <div class="footer-links"><a href="https://www.youtube.com/@williamheng7230">YouTube<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M3 1h8v8"/></svg></a><a href="/about/">About</a></div>
+      <p>© 2026 William Heng</p>
+    </div>
   </footer>
 </body>
 </html>
